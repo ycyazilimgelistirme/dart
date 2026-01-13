@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dart MasterClass: Kapsamlı ve Detaylı Eğitim</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617; /* Slate 950 */
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb; 
+        }
+
+        /* Syntax Highlighting Colors */
+        .token-keyword { color: #c678dd; font-weight: bold; } /* purple */
+        .token-type { color: #e5c07b; } /* yellow */
+        .token-string { color: #98c379; } /* green */
+        .token-number { color: #d19a66; } /* orange */
+        .token-comment { color: #7f848e; font-style: italic; } /* gray */
+        .token-function { color: #61afef; } /* blue */
+        .token-class { color: #e5c07b; font-weight: bold; }
+        .token-operator { color: #56b6c2; } /* cyan */
+        .token-variable { color: #e06c75; } /* red */
+        
+        .fade-in {
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pro-tip {
+            border-left: 4px solid #f59e0b;
+            background: linear-gradient(to right, rgba(245, 158, 11, 0.1), transparent);
+        }
+        
+        .info-box {
+            border-left: 4px solid #3b82f6;
+            background: linear-gradient(to right, rgba(59, 130, 246, 0.1), transparent);
+        }
+
+        .theory-text {
+            line-height: 1.8;
+            color: #cbd5e1; /* Slate 300 */
+            font-size: 1.05rem;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #1e293b, transparent);
+            margin: 3rem 0;
+        }
+    </style>
+</head>
+<body class="text-slate-100 h-screen flex flex-col overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50 p-4 flex items-center justify-between shrink-0 z-20">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center text-white font-bold shadow-lg shadow-blue-500/20 ring-1 ring-white/10">
+                <i data-lucide="code-2"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold bg-gradient-to-r from-blue-400 via-indigo-300 to-slate-200 bg-clip-text text-transparent">Dart MasterClass</h1>
+                <p class="text-xs text-slate-400 font-medium">Akademik Derinlikte Yazılım Eğitimi</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="hidden md:flex flex-col items-end mr-4">
+                <span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-1">Eğitim İlerlemesi</span>
+                <div class="w-32 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-blue-500 transition-all duration-500 ease-out shadow-[0_0_10px_rgba(59,130,246,0.5)]" style="width: 0%"></div>
+                </div>
+            </div>
+            <button onclick="toggleSidebar()" class="md:hidden p-2 text-slate-300 hover:text-white transition-colors">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="flex flex-1 overflow-hidden relative">
+        
+        <!-- Sidebar (Lesson List) -->
+        <aside id="sidebar" class="absolute md:relative w-80 h-full bg-slate-950 border-r border-slate-800 transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-10 flex flex-col shadow-2xl md:shadow-none">
+            <div class="p-5 border-b border-slate-800/50 bg-slate-950/50 backdrop-blur">
+                <h2 class="font-semibold text-slate-200 flex items-center gap-2 text-sm uppercase tracking-wider">
+                    <i data-lucide="book-open" class="w-4 h-4 text-blue-400"></i> İçindekiler
+                </h2>
+            </div>
+            <div id="lessonList" class="overflow-y-auto flex-1 p-3 space-y-1 custom-scrollbar">
+                <!-- Lessons will be injected here via JS -->
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="flex-1 overflow-y-auto relative bg-[#020617] scroll-smooth" id="mainContent">
+            <div class="max-w-4xl mx-auto p-6 pb-32 md:p-12 fade-in" id="contentContainer">
+                <!-- Dynamic Content Goes Here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <footer class="bg-slate-950/90 backdrop-blur border-t border-slate-800/50 p-4 flex items-center justify-between shrink-0 z-20 absolute bottom-0 w-full md:relative">
+        <button id="prevBtn" onclick="changeLesson(-1)" class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-800/50 hover:bg-slate-800 text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm font-medium border border-slate-700/50 hover:border-slate-600">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i> Önceki Konu
+        </button>
+        
+        <span id="pageIndicator" class="text-sm font-mono text-blue-400/80 font-bold hidden sm:block bg-blue-500/5 px-3 py-1 rounded border border-blue-500/10">Ders 1 / 10</span>
+
+        <button id="nextBtn" onclick="changeLesson(1)" class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all text-sm font-medium group">
+            Sonraki Konu <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+        </button>
+    </footer>
+
+    <script>
+        // --- DATA: ENHANCED LESSON CONTENT WITH DEEP EXPLANATIONS ---
+        const lessons = [
+            {
+                title: "1. Dart Dili ve Temel Mimari",
+                icon: "cpu",
+                content: `
+                    <div class="space-y-10">
+                        <!-- Introduction Section -->
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-6">Dart Dünyasına Giriş</h2>
+                            <p class="theory-text mb-4">
+                                Dart, Google tarafından geliştirilen, nesne yönelimli (OOP), C-tarzı sözdizimine sahip, modern bir programlama dilidir. Özellikle <strong>Flutter</strong> framework'ü ile birlikte mobil, web ve masaüstü uygulamaları geliştirmek için endüstri standardı haline gelmiştir.
+                            </p>
+                            <p class="theory-text mb-6">
+                                Bir programlama dilini öğrenirken sadece kod yazmayı değil, kodun arka planda nasıl çalıştığını da anlamak gerekir. Dart, performans ve verimlilik için iki farklı derleme (compilation) stratejisi kullanır. Bu stratejiler, geliştirme sürecinizi ve uygulamanızın son kullanıcı deneyimini doğrudan etkiler.
+                            </p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+                                <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover:border-blue-500/30 transition-colors">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="p-2 bg-green-500/10 rounded-lg text-green-400"><i data-lucide="zap" class="w-5 h-5"></i></div>
+                                        <h3 class="font-bold text-white text-lg">JIT (Just-In-Time)</h3>
+                                    </div>
+                                    <p class="text-slate-400 text-sm leading-relaxed">
+                                        Geliştirme aşamasında kullanılır. Kodunuzu siz yazarken anında derler. Dart Sanal Makinesi (VM) üzerinde çalışır. Bu sayede "Hot Reload" özelliği çalışır; kodda yaptığınız değişikliği saniyeler içinde ekranda görürsünüz.
+                                    </p>
+                                </div>
+                                <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover:border-blue-500/30 transition-colors">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="p-2 bg-blue-500/10 rounded-lg text-blue-400"><i data-lucide="package" class="w-5 h-5"></i></div>
+                                        <h3 class="font-bold text-white text-lg">AOT (Ahead-Of-Time)</h3>
+                                    </div>
+                                    <p class="text-slate-400 text-sm leading-relaxed">
+                                        Uygulamanızı markete (App Store/Google Play) gönderirken kullanılır. Kodunuzu önceden makine diline (native code) çevirir. Bu, uygulamanın çok hızlı açılmasını ve yüksek performansla çalışmasını sağlar ancak derleme süresi uzundur.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <!-- Main Function Section -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">Giriş Noktası: main()</h3>
+                            <p class="theory-text mb-4">
+                                Her Dart programı bir başlangıç noktasına ihtiyaç duyar. İşletim sistemi uygulamanızı çalıştırdığında, hafızaya yüklenen ilk fonksiyon <code>main()</code> fonksiyonudur. Bu fonksiyon olmadan hiçbir Dart programı çalışmaz.
+                            </p>
+                            <p class="theory-text mb-4">
+                                Aşağıdaki örnekte, temel bir Dart programının iskeletini görüyoruz. <code>void</code> anahtar kelimesi, bu fonksiyonun geriye bir değer döndürmeyeceğini (sadece iş yapacağını) belirtir.
+                            </p>
+                            
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl relative group">
+                                <div class="absolute top-2 right-2 text-xs text-slate-500 font-mono opacity-0 group-hover:opacity-100 transition-opacity">main.dart</div>
+<pre><code><span class="token-comment">// 1. En basit haliyle main fonksiyonu</span>
+<span class="token-keyword">void</span> <span class="token-function">main</span>() {
+  <span class="token-function">print</span>(<span class="token-string">'Merhaba Dart Dünyası!'</span>);
+}
+
+<span class="token-comment">// 2. Argüman alan main fonksiyonu (Terminal işlemleri için)</span>
+<span class="token-comment">// List&lt;String&gt; args: Dışarıdan gelen verileri tutan listedir.</span>
+<span class="token-keyword">void</span> <span class="token-function">main</span>(<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; args) {
+  <span class="token-function">print</span>(<span class="token-string">'Program Başlatıldı.'</span>);
+  <span class="token-function">print</span>(<span class="token-string">'Gelen Parametreler: $args'</span>);
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <!-- Variables Section -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">Değişkenler ve Bellek Yönetimi</h3>
+                            <p class="theory-text mb-4">
+                                Değişkenler, verileri RAM (Bellek) üzerinde saklamak için kullandığımız isimlendirilmiş kaplardır. Dart <strong>Type-Safe</strong> (Tip Güvenli) bir dildir. Yani bir değişkenin içine elma koyduysanız, daha sonra armut koyamazsınız; o değişken artık bir "elma kabı"dır.
+                            </p>
+                            <p class="theory-text mb-4">
+                                Dart'ta <code>var</code> anahtar kelimesi çok güçlüdür. <strong>Type Inference</strong> (Tip Çıkarımı) adı verilen özellik sayesinde, Dart derleyicisi atadığınız değere bakarak değişkenin tipini otomatik olarak anlar.
+                            </p>
+
+                            <div class="info-box p-5 rounded-xl mb-6">
+                                <h4 class="font-bold text-blue-300 mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Önemli Kavramlar</h4>
+                                <ul class="list-disc list-inside text-slate-300 space-y-2 text-sm">
+                                    <li><strong>var:</strong> Tipi otomatik belirler. Performans kaybı yaratmaz.</li>
+                                    <li><strong>final:</strong> "Tek atımlık" değişkendir. Değer çalışma anında (run-time) atanır ve bir daha değişmez. (Örn: Veritabanından gelen veri).</li>
+                                    <li><strong>const:</strong> Derleme anında (compile-time) değeri bilinmelidir. Hafızada sabit bir yer kaplar ve çok hızlıdır. (Örn: Pi sayısı, Renk kodları).</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-keyword">void</span> <span class="token-function">main</span>() {
+  <span class="token-comment">// --- Değişken Tanımlama ---</span>
+  
+  <span class="token-comment">// Açık tip belirtme:</span>
+  <span class="token-type">String</span> isim = <span class="token-string">"Ahmet"</span>;
+  <span class="token-type">int</span> yas = <span class="token-number">25</span>;
+
+  <span class="token-comment">// Type Inference (Tip Çıkarımı):</span>
+  <span class="token-keyword">var</span> sehir = <span class="token-string">"İstanbul"</span>; 
+  <span class="token-comment">// Dart artık 'sehir' değişkeninin String olduğunu biliyor.</span>
+  <span class="token-comment">// sehir = 34; // HATA! String beklerken int verdiniz.</span>
+
+  <span class="token-comment">// --- Sabitler (Immutable) ---</span>
+  
+  <span class="token-comment">// final: Uygulama çalışınca hesaplanır.</span>
+  <span class="token-keyword">final</span> tarih = <span class="token-type">DateTime</span>.<span class="token-function">now</span>(); 
+  
+  <span class="token-comment">// const: Kod yazılırken değeri belli olmalıdır.</span>
+  <span class="token-keyword">const</span> piSayisi = <span class="token-number">3.14159</span>;
+  <span class="token-comment">// const zaman = DateTime.now(); // HATA! Zaman akışkandır, sabit olamaz.</span>
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "2. Veri Tipleri ve Operatörlerin Derinlikleri",
+                icon: "hash",
+                content: `
+                    <div class="space-y-10">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-6">Temel Yapı Taşları</h2>
+                            <p class="theory-text mb-4">
+                                Yazılım geliştirmek aslında veriyi işlemekten ibarettir. Veriyi doğru tanımak, doğru veri tipini seçmek uygulamanızın bellek kullanımını optimize eder. Dart'ta her şey bir nesnedir (Object). <code>int</code>, <code>double</code>, <code>bool</code> gibi ilkel (primitive) görünen tipler bile aslında birer sınıftır.
+                            </p>
+                        </div>
+
+                        <!-- String Manipulation -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">String: Metinlerle Dans</h3>
+                            <p class="theory-text mb-4">
+                                Stringler karakter dizileridir. Dart'ta Stringler <strong>immutable</strong> (değiştirilemez) yapıdadır. Yani bir String üzerinde değişiklik yaptığınızda (örn: büyütme, kırpma), bellekte eski String değiştirilmez, tamamen yeni bir String oluşturulur.
+                            </p>
+                            <p class="theory-text mb-4">
+                                Metinleri birleştirirken <code>+</code> operatörü yerine <strong>String Interpolation</strong> (<code>$</code>) kullanmak hem daha okunaklıdır hem de performans açısından daha verimlidir.
+                            </p>
+                            
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-keyword">void</span> <span class="token-function">main</span>() {
+  <span class="token-type">String</span> ad = <span class="token-string">"Dart"</span>;
+  <span class="token-type">String</span> seviye = <span class="token-string">"İleri"</span>;
+
+  <span class="token-comment">// KÖTÜ KULLANIM (Bellek dostu değil):</span>
+  <span class="token-comment">// print("Dil: " + ad + " Seviye: " + seviye);</span>
+
+  <span class="token-comment">// İYİ KULLANIM (Interpolation):</span>
+  <span class="token-function">print</span>(<span class="token-string">"Dil: $ad, Seviye: $seviye"</span>);
+
+  <span class="token-comment">// Süslü parantez {} kullanımı:</span>
+  <span class="token-comment">// Eğer değişken üzerinde işlem yapılacaksa {} zorunludur.</span>
+  <span class="token-type">int</span> a = <span class="token-number">10</span>;
+  <span class="token-type">int</span> b = <span class="token-number">20</span>;
+  <span class="token-function">print</span>(<span class="token-string">"Toplam: \${a + b}"</span>); 
+
+  <span class="token-comment">// Çok Satırlı String (Multi-line)</span>
+  <span class="token-type">String</span> siir = <span class="token-string">'''
+  Kod yazmak,
+  Şiir yazmak gibidir,
+  Boşluklar önemlidir.
+  '''</span>;
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <!-- Numerical Operations -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">Sayısal Veriler (Num, Int, Double)</h3>
+                            <p class="theory-text mb-4">
+                                Dart'ta sayılar <code>num</code> sınıfından türer. Tam sayılar için <code>int</code>, ondalıklı sayılar için <code>double</code> kullanılır. Matematiksel işlemler işlemci (CPU) düzeyinde çok hızlı gerçekleşir.
+                            </p>
+                            <p class="theory-text mb-4">
+                                Özellikle bölme işlemlerinde dikkatli olunmalıdır. İki tam sayıyı böldüğünüzde sonuç ondalıklı çıkabilir. Dart bu durumda size otomatik olarak <code>double</code> döndürür.
+                            </p>
+
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-variable">int</span> sayi1 = <span class="token-number">10</span>;
+<span class="token-variable">double</span> sayi2 = <span class="token-number">5.5</span>;
+
+<span class="token-comment">// Aritmetik Operatörler</span>
+<span class="token-function">print</span>(sayi1 + sayi2); <span class="token-comment">// 15.5</span>
+<span class="token-function">print</span>(sayi1 / <span class="token-number">2</span>);     <span class="token-comment">// 5.0 (Sonuç her zaman double)</span>
+<span class="token-function">print</span>(sayi1 ~/ <span class="token-number">3</span>);    <span class="token-comment">// 3 (Integer Division: Virgülden sonrasını atar)</span>
+<span class="token-function">print</span>(sayi1 % <span class="token-number">3</span>);     <span class="token-comment">// 1 (Modülasyon: Kalanı verir)</span>
+
+<span class="token-comment">// Arttırma ve Azaltma</span>
+<span class="token-variable">int</span> sayac = <span class="token-number">0</span>;
+sayac++; <span class="token-comment">// Değeri 1 arttırır (sayac = 1)</span>
+sayac--; <span class="token-comment">// Değeri 1 azaltır (sayac = 0)</span>
+
+<span class="token-comment">// += Operatörü</span>
+sayac += <span class="token-number">5</span>; <span class="token-comment">// sayac = sayac + 5 demektir.</span></code></pre>
+                            </div>
+                        </div>
+
+                         <div class="pro-tip p-5 rounded-xl">
+                            <h4 class="font-bold text-yellow-500 mb-2">💡 Mantıksal Operatörler ve Kısa Devre (Short-Circuit)</h4>
+                            <p class="theory-text text-sm !text-slate-300">
+                                <code>VE (&&)</code> operatöründe, ilk koşul <strong>False</strong> ise ikinci koşula bakılmaz bile. Çünkü sonuç zaten False olacaktır.<br>
+                                <code>VEYA (||)</code> operatöründe, ilk koşul <strong>True</strong> ise ikinciye bakılmaz. Çünkü sonuç zaten True olacaktır.<br>
+                                Bu özelliğe "Short-Circuit Evaluation" denir ve performans sağlar.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "3. Akış Kontrol Mekanizmaları",
+                icon: "git-merge",
+                content: `
+                    <div class="space-y-10">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-6">Programın Karar Verme Yetisi</h2>
+                            <p class="theory-text mb-4">
+                                Bir yazılımı "akıllı" yapan şey, duruma göre farklı kararlar verebilmesidir. Akış kontrol mekanizmaları, kodun yukarıdan aşağıya dümdüz akmasını engeller; dallanmalar, atlamalar ve seçimler yapmasını sağlar.
+                            </p>
+                        </div>
+
+                        <!-- If-Else Structure -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">If - Else ve Scope (Kapsam)</h3>
+                            <p class="theory-text mb-4">
+                                <code>if</code> blokları, parantez içindeki koşulun <code>true</code> (doğru) olup olmadığına bakar. Burada önemli olan kavram <strong>Scope</strong> (Kapsam) kavramıdır. Bir <code>if</code> bloğu içinde tanımladığınız değişken, o bloğun süslü parantezleri <code>{}</code> bittiğinde hafızadan silinir. Dışarıdan erişilemez.
+                            </p>
+
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-variable">bool</span> sistemeGirisYapildi = <span class="token-keyword">true</span>;
+<span class="token-variable">bool</span> adminMi = <span class="token-keyword">false</span>;
+
+<span class="token-keyword">if</span> (sistemeGirisYapildi) {
+  <span class="token-comment">// Bu blok sadece giriş yapıldıysa çalışır</span>
+  <span class="token-variable">String</span> mesaj = <span class="token-string">"Hoşgeldiniz"</span>; <span class="token-comment">// Yerel değişken</span>
+  
+  <span class="token-keyword">if</span> (adminMi) {
+    <span class="token-function">print</span>(<span class="token-string">"$mesaj Admin"</span>);
+  } <span class="token-keyword">else</span> {
+    <span class="token-function">print</span>(<span class="token-string">"$mesaj Kullanıcı"</span>);
+  }
+} <span class="token-keyword">else</span> {
+  <span class="token-function">print</span>(<span class="token-string">"Lütfen giriş yapınız."</span>);
+}
+<span class="token-comment">// print(mesaj); // HATA! 'mesaj' değişkeni if bloğunun içinde öldü.</span></code></pre>
+                            </div>
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <!-- Ternary Operator -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">Ternary Operatörü: Kısa ve Öz</h3>
+                            <p class="theory-text mb-4">
+                                Basit <code>if-else</code> yapıları için 5-6 satır kod yazmak yerine, tek satırda işi bitiren Ternary operatörü kullanılır. Modern Flutter kodlarında, arayüz içinde koşullu widget göstermek için sıklıkla bu yapıya başvurulur.
+                            </p>
+                            <p class="theory-text mb-2 text-slate-400 font-mono text-sm bg-slate-900 inline-block px-2 py-1 rounded">
+                                Koşul ? (Doğruysa Bu Değer) : (Yanlışsa Bu Değer)
+                            </p>
+                            
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl mt-4">
+<pre><code><span class="token-variable">int</span> puan = <span class="token-number">85</span>;
+
+<span class="token-comment">// Uzun Yöntem</span>
+<span class="token-variable">String</span> sonuc;
+<span class="token-keyword">if</span> (puan >= <span class="token-number">50</span>) {
+  sonuc = <span class="token-string">"Geçti"</span>;
+} <span class="token-keyword">else</span> {
+  sonuc = <span class="token-string">"Kaldı"</span>;
+}
+
+<span class="token-comment">// Ternary Yöntemi (Profesyonel)</span>
+<span class="token-variable">String</span> kisaSonuc = (puan >= <span class="token-number">50</span>) ? <span class="token-string">"Geçti"</span> : <span class="token-string">"Kaldı"</span>;
+
+<span class="token-comment">// Null Coalescing Operator (??)</span>
+<span class="token-comment">// Eğer soldaki değer null ise, sağdaki değeri kullan.</span>
+<span class="token-variable">String</span>? sunucudanGelenIsim; <span class="token-comment">// null</span>
+<span class="token-variable">String</span> ekrandaYazacak = sunucudanGelenIsim ?? <span class="token-string">"İsimsiz Kullanıcı"</span>;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "4. Döngüsel İşlemler",
+                icon: "repeat",
+                content: `
+                    <div class="space-y-10">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-6">Tekrarın Gücü</h2>
+                            <p class="theory-text mb-4">
+                                Bilgisayarlar, tekrar eden işlemleri insanlardan milyarlarca kat daha hızlı yapabilirler. Döngüler (Loops), bir kod bloğunu belirli bir koşul sağlanana kadar tekrar tekrar çalıştırmayı sağlar. Veri listelerini gezmek, toplu işlemler yapmak için kullanılırlar.
+                            </p>
+                        </div>
+
+                        <!-- For Loops -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">For Döngüsü Varyasyonları</h3>
+                            <p class="theory-text mb-4">
+                                Dart dilinde <code>for</code> döngüsünün birkaç farklı kullanımı vardır. İhtiyaca göre en uygun olanı seçmek kodun okunabilirliğini arttırır.
+                            </p>
+                            <ul class="list-disc list-inside text-slate-300 mb-4 space-y-2 text-sm theory-text">
+                                <li><strong>Standart For:</strong> Sayaç (index) numarasına ihtiyacınız varsa kullanın. (Örn: 0. eleman, 1. eleman...)</li>
+                                <li><strong>For-In:</strong> Index önemli değilse, sadece verileri tek tek almak istiyorsanız kullanın. En temiz sözdizimine sahiptir.</li>
+                            </ul>
+
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; meyveler = [<span class="token-string">"Elma"</span>, <span class="token-string">"Armut"</span>, <span class="token-string">"Muz"</span>];
+
+<span class="token-comment">// 1. Standart For Döngüsü</span>
+<span class="token-comment">// i değişkeni sayaçtır. 0'dan başlar, liste uzunluğuna kadar artar.</span>
+<span class="token-keyword">for</span> (<span class="token-variable">int</span> i = <span class="token-number">0</span>; i < meyveler.length; i++) {
+  <span class="token-function">print</span>(<span class="token-string">"Index $i: \${meyveler[i]}"</span>);
+}
+
+<span class="token-comment">// 2. For-in Döngüsü (Önerilen)</span>
+<span class="token-comment">// Listeden her turda bir meyve alır ve değişkene atar.</span>
+<span class="token-keyword">for</span> (<span class="token-variable">String</span> meyve <span class="token-keyword">in</span> meyveler) {
+  <span class="token-function">print</span>(<span class="token-string">"Seçilen: $meyve"</span>);
+}
+
+<span class="token-comment">// 3. ForEach Metodu</span>
+<span class="token-comment">// Fonksiyonel programlama yaklaşımıdır.</span>
+meyveler.<span class="token-function">forEach</span>((meyve) => <span class="token-function">print</span>(meyve));</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <!-- While Loops -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">While ve Do-While Farkı</h3>
+                            <p class="theory-text mb-4">
+                                Bu iki döngü arasındaki temel fark, koşulun ne zaman kontrol edildiğidir.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div class="bg-slate-900 p-4 rounded-lg border border-slate-800">
+                                    <h4 class="font-bold text-blue-300">While</h4>
+                                    <p class="text-sm text-slate-400 mt-2">"Önce sor, sonra yap." Eğer koşul başlangıçta yanlışsa, döngüye HİÇ girmez.</p>
+                                </div>
+                                <div class="bg-slate-900 p-4 rounded-lg border border-slate-800">
+                                    <h4 class="font-bold text-yellow-300">Do-While</h4>
+                                    <p class="text-sm text-slate-400 mt-2">"Önce yap, sonra sor." Koşul yanlış olsa bile kod bloğu EN AZ BİR KEZ çalışır.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                         <div class="pro-tip p-5 rounded-xl">
+                            <h4 class="font-bold text-red-400 mb-2">⚠️ Break ve Continue</h4>
+                            <p class="theory-text text-sm !text-slate-300">
+                                <strong>break:</strong> Döngüyü tamamen kırar ve sonlandırır. (Örn: Aranan eleman bulundu, aramayı bitir.)<br>
+                                <strong>continue:</strong> Sadece o anki turu pas geçer, döngü bir sonraki turdan devam eder. (Örn: Bu elemanı işleme, diğerine geç.)
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "5. Koleksiyonlar: List, Set ve Map",
+                icon: "layers",
+                content: `
+                    <div class="space-y-10">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-6">Veri Yapıları ile Çalışmak</h2>
+                            <p class="theory-text mb-4">
+                                Tek bir değişken genelde yetmez. Binlerce kullanıcıyı, ürün listesini veya ayarları tutmak için "Koleksiyonlar" kullanılır. Dart, zengin bir koleksiyon kütüphanesine sahiptir.
+                            </p>
+                        </div>
+
+                        <!-- Lists -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">1. List (Sıralı Liste)</h3>
+                            <p class="theory-text mb-4">
+                                En sık kullanılan yapıdır. Verileri eklediğiniz sırayla tutar. Aynı elemandan birden fazla olabilir. İndeks numarası ile (0, 1, 2...) elemanlara erişilir.
+                            </p>
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-type">List</span>&lt;<span class="token-type">int</span>&gt; sayilar = [<span class="token-number">10</span>, <span class="token-number">20</span>, <span class="token-number">30</span>, <span class="token-number">20</span>]; <span class="token-comment">// Tekrar eden 20 var.</span>
+
+<span class="token-comment">// Ekleme Çıkarma</span>
+sayilar.<span class="token-function">add</span>(<span class="token-number">40</span>);      <span class="token-comment">// Sona ekler</span>
+sayilar.<span class="token-function">insert</span>(<span class="token-number">0</span>, <span class="token-number">5</span>); <span class="token-comment">// Başa ekler (0. indekse)</span>
+sayilar.<span class="token-function">remove</span>(<span class="token-number">20</span>);   <span class="token-comment">// İlk bulduğu 20'yi siler</span>
+
+<span class="token-comment">// Where (Filtreleme) - LINQ benzeri</span>
+<span class="token-comment">// 15'ten büyük sayıları bulur.</span>
+<span class="token-keyword">var</span> filtreli = sayilar.<span class="token-function">where</span>((s) => s > <span class="token-number">15</span>).<span class="token-function">toList</span>(); 
+
+<span class="token-comment">// Map (Dönüştürme)</span>
+<span class="token-comment">// Her sayıyı string'e çevirir.</span>
+<span class="token-keyword">var</span> strList = sayilar.<span class="token-function">map</span>((s) => <span class="token-string">"Sayı: $s"</span>).<span class="token-function">toList</span>();</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Sets -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">2. Set (Benzersiz Küme)</h3>
+                            <p class="theory-text mb-4">
+                                Matematikteki kümeler gibidir. <strong>İçinde asla tekrar eden eleman barındırmaz.</strong> Sıra garantisi yoktur (HashSet). Eğer bir listedeki kopyaları temizlemek istiyorsanız listeyi Set'e çevirmek en hızlı yoldur.
+                            </p>
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-comment">// Set tanımlama {} ile yapılır (Map ile karıştırmayın, burada tek değer var)</span>
+<span class="token-type">Set</span>&lt;<span class="token-type">String</span>&gt; renkler = {<span class="token-string">"Kırmızı"</span>, <span class="token-string">"Mavi"</span>, <span class="token-string">"Kırmızı"</span>};
+
+<span class="token-function">print</span>(renkler); 
+<span class="token-comment">// Çıktı: {Kırmızı, Mavi} -> İkinci "Kırmızı" otomatik yutuldu.</span></code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Maps -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">3. Map (Anahtar - Değer)</h3>
+                            <p class="theory-text mb-4">
+                                Gerçek hayattaki bir sözlük gibidir. Bir kelime (Key) ve karşılığında bir anlam (Value) vardır. Anahtarlar (Key) benzersiz olmalıdır. Web servislerinden gelen JSON verileri Dart dilinde Map olarak karşılanır.
+                            </p>
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-type">Map</span>&lt;<span class="token-type">String</span>, <span class="token-keyword">dynamic</span>&gt; ogrenci = {
+  <span class="token-string">"ad"</span>: <span class="token-string">"Ayşe"</span>,
+  <span class="token-string">"not"</span>: <span class="token-number">90</span>,
+  <span class="token-string">"aktif"</span>: <span class="token-keyword">true</span>
+};
+
+<span class="token-function">print</span>(ogrenci[<span class="token-string">"ad"</span>]); <span class="token-comment">// Ayşe</span>
+<span class="token-function">print</span>(ogrenci.<span class="token-function">keys</span>);  <span class="token-comment">// (ad, not, aktif)</span>
+<span class="token-function">print</span>(ogrenci.<span class="token-function">values</span>); <span class="token-comment">// (Ayşe, 90, true)</span>
+
+<span class="token-comment">// ContainsKey: Anahtar var mı kontrolü</span>
+<span class="token-keyword">if</span> (ogrenci.<span class="token-function">containsKey</span>(<span class="token-string">"okul"</span>)) {
+    <span class="token-comment">// ...</span>
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "6. Fonksiyonların Anatomisi",
+                icon: "function-square",
+                content: `
+                    <div class="space-y-10">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-6">Modüler Kod Yazmak</h2>
+                            <p class="theory-text mb-4">
+                                Fonksiyonlar, belirli bir görevi yapan küçük kod paketçikleridir. Kodu tekrar yazmayı engeller ve yönetilebilirliği arttırır. Dart'ta fonksiyonlar da birer nesnedir, yani bir değişkene atanabilir veya başka bir fonksiyona parametre olarak gönderilebilirler.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">Parametre Mimarisi</h3>
+                            <p class="theory-text mb-4">
+                                Özellikle Flutter geliştirirken, widget'ların onlarca parametresi olabildiğini göreceksiniz. Bu parametrelerin sırasını akılda tutmak imkansızdır. Bu yüzden Dart <strong>Named Parameters</strong> (İsimlendirilmiş Parametreler) özelliğini sunar.
+                            </p>
+                            
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-comment">// 1. Zorunlu Sıralı Parametre (Positional)</span>
+<span class="token-comment">// Çağırırken sırası önemlidir.</span>
+<span class="token-keyword">void</span> <span class="token-function">selamla</span>(<span class="token-type">String</span> ad, <span class="token-type">String</span> mesaj) { ... }
+
+<span class="token-comment">// 2. İsimlendirilmiş Parametre (Named) - {} içine yazılır</span>
+<span class="token-comment">// required: Mutlaka değer verilmeli.</span>
+<span class="token-comment">// Varsayılan değer (default value) atanabilir.</span>
+<span class="token-keyword">void</span> <span class="token-function">kayitOl</span>({
+  <span class="token-keyword">required</span> <span class="token-type">String</span> email, 
+  <span class="token-keyword">required</span> <span class="token-type">String</span> password,
+  <span class="token-type">int</span> yas = <span class="token-number">18</span> <span class="token-comment">// Varsayılan değer</span>
+}) {
+  <span class="token-function">print</span>(<span class="token-string">"Kayıt: $email, Yaş: $yas"</span>);
+}
+
+<span class="token-function">main</span>() {
+  <span class="token-comment">// Okunabilirlik mükemmeldir. Sırası karışık olabilir.</span>
+  <span class="token-function">kayitOl</span>(
+    password: <span class="token-string">"12345"</span>, 
+    email: <span class="token-string">"test@test.com"</span>
+  );
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">Arrow Function (Ok Fonksiyonları)</h3>
+                            <p class="theory-text mb-4">
+                                Eğer bir fonksiyon sadece <strong>tek bir satır</strong> kod içeriyor ve bir değer döndürüyorsa, süslü parantez ve <code>return</code> yazmak yerine <code>=></code> (fat arrow) operatörü kullanılabilir.
+                            </p>
+                             <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-comment">// Klasik Yazım</span>
+<span class="token-type">int</span> <span class="token-function">topla</span>(<span class="token-type">int</span> a, <span class="token-type">int</span> b) {
+  <span class="token-keyword">return</span> a + b;
+}
+
+<span class="token-comment">// Arrow Syntax (Aynı işi yapar)</span>
+<span class="token-type">int</span> <span class="token-function">carp</span>(<span class="token-type">int</span> a, <span class="token-type">int</span> b) => a * b;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "7. OOP: Nesne Yönelimli Programlama",
+                icon: "box",
+                content: `
+                    <div class="space-y-10">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-6">Sınıflar ve Nesneler</h2>
+                            <p class="theory-text mb-4">
+                                OOP, gerçek dünyadaki nesneleri kodla modellemektir. 
+                                <br><strong>Class (Sınıf):</strong> Bir taslaktır, plandır (Örn: Araba Üretim Planı).
+                                <br><strong>Object (Nesne):</strong> O plandan üretilen gerçek üründür (Örn: Fabrikadan çıkan kırmızı BMW).
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">Constructor (Kurucu Metot)</h3>
+                            <p class="theory-text mb-4">
+                                Bir sınıftan nesne üretildiği anda (<code>new</code> dendiğinde) çalışan özel bir fonksiyondur. Verileri ilk değerlerine atamak için kullanılır.
+                            </p>
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-keyword">class</span> <span class="token-class">Telefon</span> {
+  <span class="token-comment">// Özellikler (Fields)</span>
+  <span class="token-type">String</span> marka;
+  <span class="token-type">double</span> fiyat;
+  <span class="token-type">bool</span> _gizliVeri = <span class="token-keyword">true</span>; <span class="token-comment">// _ ile başlayanlar private'tır (dosya özel).</span>
+
+  <span class="token-comment">// 1. Generative Constructor</span>
+  <span class="token-comment">// this.marka diyerek gelen değeri direkt değişkene atarız.</span>
+  <span class="token-class">Telefon</span>(<span class="token-keyword">this</span>.marka, <span class="token-keyword">this</span>.fiyat);
+
+  <span class="token-comment">// 2. Named Constructor (İsimlendirilmiş)</span>
+  <span class="token-comment">// Farklı senaryolar için farklı kurulumlar sağlar.</span>
+  <span class="token-class">Telefon</span>.<span class="token-function">hediye</span>(<span class="token-keyword">this</span>.marka) : fiyat = <span class="token-number">0</span>;
+
+  <span class="token-comment">// Metot (Davranış)</span>
+  <span class="token-keyword">void</span> <span class="token-function">bilgiVer</span>() {
+    <span class="token-function">print</span>(<span class="token-string">"$marka - $fiyat TL"</span>);
+  }
+}
+
+<span class="token-function">main</span>() {
+  <span class="token-keyword">var</span> t1 = <span class="token-class">Telefon</span>(<span class="token-string">"iPhone"</span>, <span class="token-number">50000</span>);
+  <span class="token-keyword">var</span> t2 = <span class="token-class">Telefon</span>.<span class="token-function">hediye</span>(<span class="token-string">"Samsung"</span>); <span class="token-comment">// Fiyat otomatik 0 oldu</span>
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "8. Kalıtım ve Soyutlama",
+                icon: "network",
+                content: `
+                    <div class="space-y-10">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-6">Miras Alma (Inheritance)</h2>
+                            <p class="theory-text mb-4">
+                                Kod tekrarını önlemenin en iyi yoludur. "Kedi bir Hayvandır", "Köpek bir Hayvandır". O zaman "Hayvan" sınıfında ortak özellikleri (nefes al, uyu) tanımlarız, Kedi ve Köpek sınıfları bunları miras alır (extends).
+                            </p>
+                        </div>
+
+                        <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-comment">// Üst Sınıf (Parent)</span>
+<span class="token-keyword">class</span> <span class="token-class">Hayvan</span> {
+  <span class="token-keyword">void</span> <span class="token-function">yemekYe</span>() => <span class="token-function">print</span>(<span class="token-string">"Yemek yendi"</span>);
+}
+
+<span class="token-comment">// Alt Sınıf (Child)</span>
+<span class="token-keyword">class</span> <span class="token-class">Kedi</span> <span class="token-keyword">extends</span> <span class="token-class">Hayvan</span> {
+  <span class="token-comment">// Hayvan'daki yemekYe() metoduna sahiptir.</span>
+  
+  <span class="token-comment">// Override: Üst sınıftan gelen özelliği değiştirme</span>
+  <span class="token-keyword">@override</span>
+  <span class="token-keyword">void</span> <span class="token-function">yemekYe</span>() {
+    <span class="token-function">print</span>(<span class="token-string">"Kedi mama yedi"</span>);
+  }
+}</code></pre>
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">Abstract Class ve Interface</h3>
+                            <p class="theory-text mb-4">
+                                Bazen bir sınıfın sadece bir şablon olmasını, kendisinden nesne üretilmemesini isteriz. Örneğin "Şekil" diye bir nesne olmaz, "Kare" veya "Daire" olur. Şekil soyut bir kavramdır.
+                            </p>
+                             <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-keyword">abstract</span> <span class="token-keyword">class</span> <span class="token-class">Sekil</span> {
+  <span class="token-comment">// Gövdesiz metod (Abstract method)</span>
+  <span class="token-comment">// Bu sınıfı miras alan herkes bunu hesaplamak ZORUNDA.</span>
+  <span class="token-type">double</span> <span class="token-function">alanHesapla</span>(); 
+}
+
+<span class="token-keyword">class</span> <span class="token-class">Kare</span> <span class="token-keyword">extends</span> <span class="token-class">Sekil</span> {
+  <span class="token-type">double</span> kenar;
+  <span class="token-class">Kare</span>(<span class="token-keyword">this</span>.kenar);
+
+  <span class="token-keyword">@override</span>
+  <span class="token-type">double</span> <span class="token-function">alanHesapla</span>() => kenar * kenar;
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "9. Null Safety: Hata Önleyici Kalkan",
+                icon: "shield-alert",
+                content: `
+                    <div class="space-y-10">
+                        <div class="bg-red-900/10 border border-red-500/20 p-6 rounded-xl">
+                            <h2 class="text-2xl font-bold text-red-400 mb-4">Null Nedir ve Neden Tehlikelidir?</h2>
+                            <p class="theory-text text-slate-300">
+                                Yazılım tarihindeki en büyük hataların çoğu "Null Reference Exception" kaynaklıdır. Olmayan (null) bir verinin uzunluğunu ölçmeye veya içindeki bir metoda erişmeye çalışırsanız uygulama çöker. Dart 2.12 ile gelen <strong>Sound Null Safety</strong> özelliği, derleyicinin bu hataları kod daha yazılırken yakalamasını sağlar.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">Nullable (?) vs Non-Nullable</h3>
+                            <p class="theory-text mb-4">
+                                Dart'ta varsayılan olarak hiçbir değişken <code>null</code> olamaz. Null olabilmesi için tipin sonuna <code>?</code> koymalısınız.
+                            </p>
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-variable">String</span> isim = <span class="token-string">"Ali"</span>;
+<span class="token-comment">// isim = null; // DERLEME HATASI! Güvenlik devrede.</span>
+
+<span class="token-variable">String</span>? soyad; <span class="token-comment">// Bu null olabilir.</span>
+soyad = <span class="token-keyword">null</span>;  <span class="token-comment">// Sorun yok.</span>
+
+<span class="token-comment">// Null Check Yöntemleri</span>
+<span class="token-keyword">if</span> (soyad != <span class="token-keyword">null</span>) {
+  <span class="token-function">print</span>(soyad.<span class="token-function">length</span>); <span class="token-comment">// Güvenli erişim</span>
+}
+
+<span class="token-comment">// Kısa yol (?.)</span>
+<span class="token-comment">// Eğer soyad null ise length'i çağırma, null döndür.</span>
+<span class="token-function">print</span>(soyad?.<span class="token-function">length</span>); </code></pre>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "10. Asenkron Programlama: Future ve Async",
+                icon: "clock",
+                content: `
+                    <div class="space-y-10">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-6">Zamanla Yarışan Kodlar</h2>
+                            <p class="theory-text mb-4">
+                                Dart dili varsayılan olarak <strong>Single Thread</strong> (Tek İş Parçacığı) çalışır. Yani aynı anda sadece bir iş yapabilir. Ancak, internetten dosya indirmek gibi 5 saniye süren bir işlem yaparken, uygulamanın donmasını (UI'ın kilitlenmesini) istemeyiz. İşte burada <strong>Asenkron Programlama</strong> devreye girer.
+                            </p>
+                        </div>
+
+                        <!-- Future Concept -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-blue-400 mb-4">Future Nedir?</h3>
+                            <p class="theory-text mb-4">
+                                <code>Future</code>, "gelecekte bir değer getireceğim" sözüdür. Bir kutu gibidir; şu an boştur ama işlem bitince içine ya veri (Success) ya da hata (Error) dolacaktır.
+                            </p>
+                            
+                            <div class="info-box p-5 rounded-xl mb-6">
+                                <h4 class="font-bold text-blue-300 mb-2">Async & Await İkilisi</h4>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    <strong>async:</strong> Bir fonksiyonun asenkron çalışacağını belirtir. İçinde bekleme yapabiliriz.<br>
+                                    <strong>await:</strong> Asenkron bir işlemin bitmesini bekle demektir. Kod akışını durdurur ama arayüzü dondurmaz (Non-blocking).
+                                </p>
+                            </div>
+
+                            <div class="code-block bg-[#0d1117] p-6 rounded-xl border border-slate-800 overflow-x-auto shadow-2xl">
+<pre><code><span class="token-comment">// Uzun süren işlemi simüle edelim</span>
+<span class="token-type">Future</span>&lt;<span class="token-type">String</span>&gt; <span class="token-function">veriyiGetir</span>() <span class="token-keyword">async</span> {
+  <span class="token-comment">// 2 saniye bekle</span>
+  <span class="token-keyword">await</span> <span class="token-type">Future</span>.<span class="token-function">delayed</span>(<span class="token-type">Duration</span>(seconds: <span class="token-number">2</span>));
+  <span class="token-keyword">return</span> <span class="token-string">"Sunucudan Gelen Veri"</span>;
+}
+
+<span class="token-keyword">void</span> <span class="token-function">main</span>() <span class="token-keyword">async</span> {
+  <span class="token-function">print</span>(<span class="token-string">"İstek gönderiliyor..."</span>);
+  
+  <span class="token-comment">// await ile işlem bitene kadar burada bekleriz.</span>
+  <span class="token-type">String</span> sonuc = <span class="token-keyword">await</span> <span class="token-function">veriyiGetir</span>();
+  
+  <span class="token-function">print</span>(<span class="token-string">"Gelen: $sonuc"</span>);
+  <span class="token-function">print</span>(<span class="token-string">"İşlem bitti."</span>);
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="mt-16 p-10 bg-gradient-to-br from-indigo-900/50 to-blue-900/50 rounded-2xl shadow-2xl border border-blue-500/20 text-center relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                            <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/20 rounded-full blur-3xl group-hover:bg-blue-500/30 transition-all"></div>
+                            
+                            <div class="relative z-10">
+                                <h2 class="text-4xl font-extrabold text-white mb-4 tracking-tight">🎓 MasterClass Tamamlandı!</h2>
+                                <p class="text-blue-200 text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+                                    Tebrikler! Dart dilinin temellerinden başlayıp, bellek yönetimi, OOP ve asenkron programlama gibi ileri düzey konulara hakim oldunuz. Artık Flutter ile uygulama geliştirmeye başlamak için sağlam bir zemininiz var.
+                                </p>
+                                <div class="inline-flex flex-col sm:flex-row gap-4 justify-center">
+                                    <button class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-bold shadow-lg shadow-blue-600/30 transition-all transform hover:-translate-y-1">
+                                        Flutter'a Başla
+                                    </button>
+                                    <button onclick="loadLesson(0)" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold border border-slate-600 transition-all">
+                                        Başa Dön
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // --- APPLICATION LOGIC ---
+        let currentIndex = 0;
+
+        const mainContent = document.getElementById("mainContent");
+        const contentContainer = document.getElementById("contentContainer");
+        const sidebar = document.getElementById("sidebar");
+        const lessonList = document.getElementById("lessonList");
+        const progressBar = document.getElementById("progressBar");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const pageIndicator = document.getElementById("pageIndicator");
+
+        function init() {
+            renderSidebar();
+            loadLesson(0);
+            lucide.createIcons();
+        }
+
+        function renderSidebar() {
+            lessonList.innerHTML = lessons.map((lesson, index) => `
+                <button onclick="loadLesson(${index})" 
+                        id="lesson-btn-${index}"
+                        class="w-full text-left px-4 py-3.5 rounded-xl flex items-center gap-3 transition-all duration-300 group border border-transparent
+                        ${index === 0 ? 'bg-blue-600/10 border-blue-600/30 text-blue-400' : 'text-slate-400 hover:bg-slate-900 hover:text-blue-300'}">
+                    <div class="transition-transform duration-300 group-hover:scale-110 ${index === 0 ? 'text-blue-400' : 'text-slate-500 group-hover:text-blue-400'}">
+                        <i data-lucide="${lesson.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-sm font-medium truncate">${lesson.title}</span>
+                    ${index === currentIndex ? '<div class="ml-auto w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)]"></div>' : ''}
+                </button>
+            `).join('');
+        }
+
+        function loadLesson(index) {
+            currentIndex = index;
+            
+            // Animation reset
+            contentContainer.classList.remove('fade-in');
+            void contentContainer.offsetWidth; // trigger reflow
+            contentContainer.classList.add('fade-in');
+
+            // Set Content
+            const lesson = lessons[index];
+            contentContainer.innerHTML = `
+                <div class="flex items-center gap-5 mb-10 pb-8 border-b border-slate-800/60">
+                    <div class="p-4 bg-gradient-to-br from-blue-500/20 to-indigo-500/20 rounded-2xl text-blue-400 border border-blue-500/20 shadow-lg shadow-blue-500/5">
+                        <i data-lucide="${lesson.icon}" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-blue-500 tracking-widest uppercase mb-2 block opacity-80">Ders ${index + 1}</span>
+                        <h1 class="text-2xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">${lesson.title}</h1>
+                    </div>
+                </div>
+                ${lesson.content}
+            `;
+
+            updateSidebarActiveState();
+            updateControls();
+            updateProgress();
+            
+            lucide.createIcons();
+            mainContent.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if(window.innerWidth < 768) {
+                sidebar.classList.add('-translate-x-full');
+            }
+        }
+
+        function updateSidebarActiveState() {
+            lessons.forEach((_, idx) => {
+                const btn = document.getElementById(`lesson-btn-${idx}`);
+                if (idx === currentIndex) {
+                    btn.className = "w-full text-left px-4 py-3.5 rounded-xl flex items-center gap-3 transition-all duration-300 bg-blue-600 text-white shadow-xl shadow-blue-900/40 border border-blue-500/50 scale-[1.02]";
+                    btn.querySelector('div').className = "text-white";
+                    // Add active dot if not present
+                    if(!btn.innerHTML.includes('bg-blue-500')) {
+                        btn.innerHTML += '<div class="ml-auto w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"></div>';
+                    }
+                } else {
+                    btn.className = "w-full text-left px-4 py-3.5 rounded-xl flex items-center gap-3 transition-all duration-300 text-slate-400 hover:bg-slate-900 hover:text-blue-300 border border-transparent";
+                    btn.querySelector('div').className = "text-slate-500 group-hover:text-blue-400";
+                    // Remove active dot
+                    const dot = btn.querySelector('.bg-blue-500, .bg-white');
+                    if(dot) dot.remove();
+                }
+            });
+        }
+
+        function updateControls() {
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === lessons.length - 1;
+            pageIndicator.textContent = `Ders ${currentIndex + 1} / ${lessons.length}`;
+            
+            if(currentIndex === 0) {
+                prevBtn.classList.add('opacity-30', 'cursor-not-allowed');
+            } else {
+                prevBtn.classList.remove('opacity-30', 'cursor-not-allowed');
+            }
+            
+            if(currentIndex === lessons.length - 1) {
+                nextBtn.innerHTML = `Tamamlandı <i data-lucide="check-circle" class="w-4 h-4"></i>`;
+                nextBtn.classList.replace('bg-blue-600', 'bg-green-600');
+                nextBtn.classList.replace('hover:bg-blue-500', 'hover:bg-green-500');
+            } else {
+                nextBtn.innerHTML = `Sonraki Konu <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>`;
+                nextBtn.classList.replace('bg-green-600', 'bg-blue-600');
+                nextBtn.classList.replace('hover:bg-green-500', 'hover:bg-blue-500');
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentIndex + 1) / lessons.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function changeLesson(direction) {
+            const newIndex = currentIndex + direction;
+            if (newIndex >= 0 && newIndex < lessons.length) {
+                loadLesson(newIndex);
+            }
+        }
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
